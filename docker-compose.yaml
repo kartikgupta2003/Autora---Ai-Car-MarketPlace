@@ -1,0 +1,33 @@
+version : "3.8"
+
+services :
+ backend :
+  build : ./Backend 
+  # Iska matlab hai: Docker image is folder ke Dockerfile se build karo
+  container_name : autora-backend 
+  ports :
+   - "8000:8000"
+  env_file :
+   - ./Backend/.env
+  restart : unless-stopped
+
+ frontend :
+  build : 
+   context : ./Frontend
+   args : 
+    VITE_API_URL : http://localhost:8000
+    VITE_CLERK_PUBLISHABLE_KEY : pk_test_Z2VudGxlLW1hbW1vdGgtODUuY2xlcmsuYWNjb3VudHMuZGV2JA
+  container_name : autora-frontend
+  ports :
+   - "3000:5173"
+  #  5173:5173 bhi valid hai 
+  depends_on : 
+   - backend
+  # Frontend tab start ho jab backend container start ho jaye.
+  # Ye wait nahi karta ki backend fully ready ho. Sirf ensure karta hai backend container pehle start ho.
+  restart : unless-stopped
+  # Agar container crash ho gaya → automatically restart karo
+  
+
+ 
+  
